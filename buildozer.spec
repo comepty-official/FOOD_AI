@@ -1,68 +1,73 @@
 [app]
 
-# -----------------------------------------------------------------
-# App Information
-# -----------------------------------------------------------------
-
+# (str) Title of your application
 title = FoodAI Dataset Builder
-package.name = foodaidatasetbuilder
-package.domain = com.foodai
 
+# (str) Package name
+package.name = foodai_dataset_builder
+
+# (str) Package domain (needed for android/ios packaging)
+package.domain = org.foodai
+
+# (str) Source code where the main.py live
 source.dir = .
-source.include_exts = py,png,jpg,jpeg,kv,json,atlas,ttf,db,sqlite
-source.include_patterns = assets/**,dataset/*,database/*,images/*
 
+# (list) Source files to include (let empty to include all the files)
+source.include_exts = py,png,jpg,jpeg,json,kv,txt,md
+
+# (list) List of inclusions using pattern matching
+source.include_patterns = assets/*,FoodAI_Dataset/*
+
+# (str) Application versioning (method 1)
 version = 1.0.0
 
-requirements = python3,kivy==2.3.1,pillow,requests,plyer
+# (list) Application requirements
+requirements = python3,kivy==2.3.1,https://github.com/kivymd/KivyMD/archive/master.zip,Pillow>=10.0.0
 
+# (str) Supported orientation (one of landscape, sensor, portrait or all)
 orientation = portrait
+
+# (bool) Indicate if the application should be fullscreen or not
 fullscreen = 0
 
-# -----------------------------------------------------------------
-# Android
-# -----------------------------------------------------------------
+# (string) Presplash of the application
+presplash.filename = %(source.dir)s/assets/icons/icon.png
 
-android.api = 34
-android.minapi = 24
+# (string) Icon of the application
+icon.filename = %(source.dir)s/assets/icons/icon.png
+
+# (list) Permissions
+android.permissions = CAMERA, INTERNET, READ_EXTERNAL_STORAGE, WRITE_EXTERNAL_STORAGE
+
+# (int) Target Android API, should be as high as possible.
+android.api = 31
+
+# (int) Minimum API your APK will support.
+android.minapi = 21
+
+# (str) Android NDK version to use
 android.ndk = 25b
 
+# (str) Android SDK version to use
+android.sdk = 33
+
+# (bool) Use --private data storage (True) or --dir public storage (False)
+android.private_storage = True
+
+# (bool) If True, then skip trying to update the Android sdk
+android.skip_update = False
+
+# (str) The Android arch to build for, choices: armeabi-v7a, arm64-v8a, x86, x86_64
 android.archs = arm64-v8a
 
-android.allow_backup = True
-
+# (bool) If True, then automatically accept SDK license
 android.accept_sdk_license = True
 
-android.permissions = CAMERA,INTERNET,READ_MEDIA_IMAGES,READ_EXTERNAL_STORAGE,WRITE_EXTERNAL_STORAGE
+# (str) Boot image for Android
+android.bootclasspath =
 
-android.enable_androidx = True
-
-android.presplash_color = #121212
-
-# Android assets
-icon.filename = assets/icons/icon.png
-presplash.filename = assets/presplash.png
-
-# -----------------------------------------------------------------
-# Build
-# -----------------------------------------------------------------
-
-p4a.branch = master
-
-log_level = 2
-
-warn_on_root = 1
-
-# -----------------------------------------------------------------
-# Excluded Files
-# -----------------------------------------------------------------
-
-source.exclude_dirs = .git,.github,__pycache__,build,bin,venv,.idea,.vscode,tests
-
-source.exclude_patterns = *.pyc,*.pyo,*.git,*.log
+# (str) The Android entry point, default is ok for Kivy-based app
+# android.entrypoint = org.kivy.android.PythonActivity
 
 [buildozer]
-
 log_level = 2
-
-warn_on_root = 1
