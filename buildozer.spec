@@ -22,7 +22,7 @@ source.include_patterns = assets/*,FoodAI_Dataset/*
 version = 1.0.0
 
 # (list) Application requirements
-requirements = python3,kivy==2.3.1,https://github.com/kivymd/KivyMD/archive/master.zip,Pillow>=10.0.0
+requirements = python3,kivy==2.3.1,git+https://github.com/kivymd/KivyMD.git,Pillow==10.4.0
 
 # (str) Supported orientation (one of landscape, sensor, portrait or all)
 orientation = portrait
