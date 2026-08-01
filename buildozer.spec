@@ -14,7 +14,7 @@ source.include_patterns = assets/**,dataset/*,database/*,images/*
 
 version = 1.0.0
 
-requirements = python3,kivy==2.3.1,https://github.com/kivymd/KivyMD/archive/master.zip,pillow,requests,urllib3,certifi,idna,charset-normalizer,plyer
+requirements = python3,kivy==2.3.1,pillow,requests,plyer
 
 orientation = portrait
 fullscreen = 0
@@ -66,4 +66,3 @@ source.exclude_patterns = *.pyc,*.pyo,*.git,*.log
 log_level = 2
 
 warn_on_root = 1
-
